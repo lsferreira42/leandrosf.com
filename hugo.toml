@@ -13,6 +13,17 @@ ShowReadingTime = true
 ShowToc = true
 ShowBreadCrumbs = true
 ShowCodeCopyButtons = true
+comments = true
+
+# Comentários (Giscus, sobre o GitHub Discussions deste repositório)
+[params.giscus]
+repo = "lsferreira42/leandrosf.com"
+repoId = "R_kgDOLQXO1g"
+category = "Announcements"
+categoryId = "DIC_kwDOLQXO1s4DMCCW"
+lang = "pt"
+themeLight = "light"
+themeDark = "transparent_dark"
 
 # Profile Mode
 [params.profileMode]
@@ -53,10 +64,6 @@ url = "https://www.linkedin.com/in/lsferreira42/"
 [[params.socialIcons]]
 name = "cv"
 url = "https://github.com/lsferreira42/cv"
-
-[[params.socialIcons]]
-name = "bluesky"
-url = "https://bsky.app/profile/leandrosf.com"
 
 [[params.socialIcons]]
 name = "rss"

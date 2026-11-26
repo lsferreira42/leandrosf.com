@@ -66,4 +66,3 @@ Pós-graduação em DevOps e Arquitetura Cloud na FIAP, em andamento, e graduaç
 - GitHub: [lsferreira42](https://github.com/lsferreira42)
 - LinkedIn: [lsferreira42](https://www.linkedin.com/in/lsferreira42/)
 - CV: [github.com/lsferreira42/cv](https://github.com/lsferreira42/cv)
-- Bluesky: [leandrosf.com](https://bsky.app/profile/leandrosf.com)

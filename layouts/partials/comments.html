@@ -1,0 +1,55 @@
+{{- /* Comentários com Giscus (GitHub Discussions), só nos posts. Um post
+     desliga com `comments = false` no front matter. A thread é achada pelo
+     caminho do post; se o slug mudar, ponha o caminho antigo em `discussao`
+     para manter a conversa. */ -}}
+{{- if eq .Section "posts" }}
+{{- with site.Params.giscus }}
+<section class="comentarios" id="comentarios">
+  <h2>Comentários</h2>
+  <p class="comentarios-nota">Os comentários usam o <a href="https://github.com/{{ .repo }}/discussions" target="_blank" rel="noopener">GitHub Discussions</a> deste site, então é preciso entrar com uma conta do GitHub para comentar.</p>
+  <div class="giscus"></div>
+</section>
+<script>
+(function () {
+  var temaClaro = {{ .themeLight }}, temaEscuro = {{ .themeDark }};
+  function tema() { return document.body.classList.contains('dark') ? temaEscuro : temaClaro; }
+  var s = document.createElement('script');
+  s.src = 'https://giscus.app/client.js';
+  s.async = true;
+  s.crossOrigin = 'anonymous';
+  var attrs = {
+    'data-repo': {{ .repo }},
+    'data-repo-id': {{ .repoId }},
+    'data-category': {{ .category }},
+    'data-category-id': {{ .categoryId }},
+    'data-mapping': 'specific',
+    'data-term': {{ $.Params.discussao | default $.RelPermalink }},
+    'data-strict': '1',
+    'data-reactions-enabled': '1',
+    'data-emit-metadata': '0',
+    'data-input-position': 'top',
+    'data-theme': tema(),
+    'data-lang': {{ .lang }},
+    'data-loading': 'lazy'
+  };
+  Object.keys(attrs).forEach(function (k) { s.setAttribute(k, attrs[k]); });
+  document.querySelector('.comentarios .giscus').appendChild(s);
+
+  // O PaperMod troca o tema sem recarregar a página; o iframe precisa ser avisado.
+  var botao = document.getElementById('theme-toggle');
+  if (botao) botao.addEventListener('click', function () {
+    setTimeout(function () {
+      var f = document.querySelector('iframe.giscus-frame');
+      if (f) f.contentWindow.postMessage({ giscus: { setConfig: { theme: tema() } } }, 'https://giscus.app');
+    }, 0);
+  });
+})();
+</script>
+<style>
+.comentarios { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+.comentarios h2 { font-size: 1.4rem; margin-bottom: 8px; }
+.comentarios-nota { color: var(--secondary); font-size: 0.9rem; margin-bottom: 20px; }
+.comentarios-nota a { box-shadow: 0 1px 0 var(--secondary); }
+</style>
+{{- end }}
+{{- end }}
