@@ -1,0 +1,7 @@
+{{- /* Quadro interativo do post de load balancers. O JavaScript (lb*.js,
+       recursos da página) preenche a caixa a partir de data-lab; os outros
+       parâmetros viram data-* pra cada quadro ler o que precisa. */ -}}
+<figure class="lblab" data-lab="{{ .Get "lab" }}"{{ range $k, $v := .Params }}{{ if not (in (slice "lab" "titulo") $k) }} data-{{ $k }}="{{ $v }}"{{ end }}{{ end }}>
+  <figcaption class="lblab-titulo">{{ .Get "titulo" }}</figcaption>
+  <div class="lblab-corpo"><p class="lblab-nota">Este exemplo é interativo e precisa de JavaScript ligado.</p></div>
+</figure>

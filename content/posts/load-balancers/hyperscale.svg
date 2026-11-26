@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-label="Camadas de balanceamento numa borda moderna">
+<defs><marker id="sb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="seta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="caixa" x="10" y="135" width="100" height="60" rx="8"/><text x="60.0" y="161.0" text-anchor="middle" font-size="14" font-weight="600">usuários</text><text class="fraco" x="60.0" y="179.0" text-anchor="middle" font-size="11">qualquer rede</text>
+<rect class="fila" x="140" y="135" width="110" height="60" rx="8"/><text x="195.0" y="161.0" text-anchor="middle" font-size="14" font-weight="600">anycast</text><text class="fraco" x="195.0" y="179.0" text-anchor="middle" font-size="11">BGP, o PoP</text>
+<text class="fraco" x="195" y="215" text-anchor="middle" font-size="11">mais próximo</text>
+<rect class="caixa" x="280" y="135" width="100" height="60" rx="8"/><text x="330.0" y="161.0" text-anchor="middle" font-size="14" font-weight="600">roteador</text><text class="fraco" x="330.0" y="179.0" text-anchor="middle" font-size="11">ECMP</text>
+<text class="fraco" x="330" y="215" text-anchor="middle" font-size="11">hash da 5-tupla</text>
+<rect class="tinta" x="410" y="40" width="120" height="60" rx="8"/><text x="470.0" y="66.0" text-anchor="middle" font-size="14" font-weight="600">L4 1</text><text class="fraco" x="470.0" y="84.0" text-anchor="middle" font-size="11">hash consistente</text>
+<path class="linha" d="M380,165 L406,70" marker-end="url(#sb)"/>
+<rect class="tinta" x="410" y="135" width="120" height="60" rx="8"/><text x="470.0" y="161.0" text-anchor="middle" font-size="14" font-weight="600">L4 2</text><text class="fraco" x="470.0" y="179.0" text-anchor="middle" font-size="11">hash consistente</text>
+<path class="linha" d="M380,165 L406,165" marker-end="url(#sb)"/>
+<rect class="tinta" x="410" y="230" width="120" height="60" rx="8"/><text x="470.0" y="256.0" text-anchor="middle" font-size="14" font-weight="600">L4 3</text><text class="fraco" x="470.0" y="274.0" text-anchor="middle" font-size="11">hash consistente</text>
+<path class="linha" d="M380,165 L406,260" marker-end="url(#sb)"/>
+<rect class="tinta2" x="560" y="40" width="110" height="60" rx="8"/><text x="615.0" y="66.0" text-anchor="middle" font-size="14" font-weight="600">L7 1</text><text class="fraco" x="615.0" y="84.0" text-anchor="middle" font-size="11">TLS, HTTP</text>
+<path class="linha" d="M530,70 L556,70" opacity="0.35"/>
+<path class="linha" d="M530,165 L556,70" opacity="0.35"/>
+<path class="linha" d="M530,260 L556,70" opacity="0.35"/>
+<rect class="tinta2" x="560" y="135" width="110" height="60" rx="8"/><text x="615.0" y="161.0" text-anchor="middle" font-size="14" font-weight="600">L7 2</text><text class="fraco" x="615.0" y="179.0" text-anchor="middle" font-size="11">TLS, HTTP</text>
+<path class="linha" d="M530,70 L556,165" opacity="0.35"/>
+<path class="linha" d="M530,165 L556,165" opacity="0.35"/>
+<path class="linha" d="M530,260 L556,165" opacity="0.35"/>
+<rect class="tinta2" x="560" y="230" width="110" height="60" rx="8"/><text x="615.0" y="256.0" text-anchor="middle" font-size="14" font-weight="600">L7 3</text><text class="fraco" x="615.0" y="274.0" text-anchor="middle" font-size="11">TLS, HTTP</text>
+<path class="linha" d="M530,70 L556,260" opacity="0.35"/>
+<path class="linha" d="M530,165 L556,260" opacity="0.35"/>
+<path class="linha" d="M530,260 L556,260" opacity="0.35"/>
+<rect class="ok" x="700" y="110" width="90" height="110" rx="8"/><text x="745.0" y="170.0" text-anchor="middle" font-size="14" font-weight="600">serviços</text>
+<path class="linha" d="M670,70 L696,165" marker-end="url(#sb)"/>
+<path class="linha" d="M670,165 L696,165" marker-end="url(#sb)"/>
+<path class="linha" d="M670,260 L696,165" marker-end="url(#sb)"/>
+<path class="linha" d="M110,165 L136,165" marker-end="url(#sb)"/><path class="linha" d="M250,165 L276,165" marker-end="url(#sb)"/>
+<path class="linha tinta2 tracejada" d="M600,300 C450,334 160,334 60,198" marker-end="url(#sb)"/>
+<text class="txt-tinta2" x="330" y="334" text-anchor="middle" font-size="11.5">resposta: direto do L7 ao usuário (encapsulamento na ida, DSR na volta)</text>
+</svg>

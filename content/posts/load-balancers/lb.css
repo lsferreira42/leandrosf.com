@@ -1,0 +1,592 @@
+/* Quadros interativos e diagramas do post de load balancers. Fundo, texto e
+   bordas vêm das variáveis do PaperMod; as duas tintas de destaque (petróleo e
+   vermelhão) são as mesmas das ilustrações. */
+.post-content {
+  --lb-tinta: #0e5c63;
+  --lb-tinta-2: #e4572e;
+  --lb-ok: #1f7a4d;
+  --lb-aviso: #b26a00;
+  --lb-erro: #c2361b;
+  --lb-fila: #7a4fb3;
+  --lb-papel: color-mix(in srgb, #f3ede1 55%, var(--entry));
+}
+
+.dark .post-content {
+  --lb-tinta: #5ec4c9;
+  --lb-tinta-2: #ff8a66;
+  --lb-ok: #63d39a;
+  --lb-aviso: #f0b45a;
+  --lb-erro: #ff7b63;
+  --lb-fila: #b99cff;
+  --lb-papel: color-mix(in srgb, #1d3335 35%, var(--entry));
+}
+
+.lblab {
+  margin: 26px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--entry);
+  overflow: hidden;
+}
+
+.lblab-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  background: var(--lb-papel);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  text-align: left;
+}
+
+.lblab-titulo::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--lb-tinta) 50%, var(--lb-tinta-2) 50%);
+}
+
+.lblab-corpo {
+  padding: 16px;
+}
+
+.lblab [hidden] {
+  display: none !important;
+}
+
+.post-content .lblab p,
+.post-content .lblab li {
+  margin: 0;
+}
+
+.post-content .lblab p.lblab-nota {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+
+.post-content .lblab p.lblab-nota strong {
+  color: var(--primary);
+}
+
+.post-content .lblab .lblab-erro {
+  margin: 10px 0 0;
+  color: var(--lb-erro);
+  font-size: 14px;
+}
+
+/* formulários */
+.lblab-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.lblab-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 150px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+.lblab-campo.curto { flex: 0 1 auto; }
+
+.lblab-campo output {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--primary);
+}
+
+.lblab-campo .rotulo {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lblab input[type="text"],
+.lblab input[type="number"],
+.lblab select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--theme);
+  color: var(--primary);
+  font: inherit;
+  font-size: 14px;
+}
+
+.lblab input[type="number"] { width: 7em; }
+
+.lblab input[type="range"] {
+  width: 100%;
+  accent-color: var(--lb-tinta);
+  margin: 4px 0 0;
+}
+
+.lblab input[type="checkbox"] { accent-color: var(--lb-tinta); }
+
+.lblab-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.lblab input:focus-visible,
+.lblab select:focus-visible,
+.lblab button:focus-visible,
+.lblab [tabindex]:focus-visible {
+  outline: 2px solid var(--lb-tinta);
+  outline-offset: 2px;
+}
+
+.lblab button {
+  padding: 6px 13px;
+  border: 1px solid var(--lb-tinta);
+  border-radius: 6px;
+  background: var(--lb-tinta);
+  color: #fff;
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.dark .lblab button { color: #0b1d1f; }
+
+.lblab button.sec {
+  background: transparent;
+  color: var(--lb-tinta);
+}
+
+.lblab button.perigo {
+  border-color: var(--lb-tinta-2);
+  background: transparent;
+  color: var(--lb-tinta-2);
+}
+
+.lblab button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.lblab-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lblab-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.lblab .lblab-abas button {
+  background: transparent;
+  color: var(--secondary);
+  border-color: var(--border);
+}
+
+.lblab .lblab-abas button[aria-pressed="true"] {
+  background: var(--lb-tinta);
+  border-color: var(--lb-tinta);
+  color: #fff;
+}
+
+.dark .lblab .lblab-abas button[aria-pressed="true"] { color: #0b1d1f; }
+
+/* números grandes */
+.lblab-metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lblab-metrica {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--theme);
+}
+
+.lblab-metrica span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.lblab-metrica b {
+  display: block;
+  margin-top: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lblab-metrica.ok b { color: var(--lb-ok); }
+.lblab-metrica.aviso b { color: var(--lb-aviso); }
+.lblab-metrica.erro b { color: var(--lb-erro); }
+
+/* tabelas pequenas e saídas em monoespaçado */
+.lblab-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lblab-tabela th,
+.lblab-tabela td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.lblab-tabela th:first-child,
+.lblab-tabela td:first-child { text-align: left; }
+
+.lblab-tabela th {
+  font-weight: 600;
+  font-size: 11.5px;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lblab-tabela td.destaque {
+  color: var(--lb-tinta-2);
+  font-weight: 700;
+}
+
+.lblab-rolagem {
+  overflow-x: auto;
+}
+
+.post-content .lblab pre.lblab-saida {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  max-height: 420px;
+  overflow: auto;
+  font-size: 12.5px;
+  line-height: 1.5;
+  border-radius: 6px;
+}
+
+.lblab-saida .c { color: var(--secondary); }
+.lblab-saida .t { color: var(--lb-tinta); font-weight: 600; }
+.lblab-saida .v { color: var(--lb-tinta-2); }
+
+/* barras horizontais */
+.lblab-barras {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.lblab-barra {
+  display: grid;
+  grid-template-columns: minmax(70px, 120px) 1fr minmax(48px, auto);
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--secondary);
+}
+
+.lblab-barra .trilho {
+  position: relative;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  overflow: hidden;
+}
+
+.lblab-barra .trilho i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--lb-tinta);
+  border-radius: 4px;
+  transition: width 0.25s ease;
+}
+
+.lblab-barra .trilho i.b { background: var(--lb-tinta-2); }
+.lblab-barra .trilho i.erro { background: var(--lb-erro); }
+.lblab-barra b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+  color: var(--primary);
+  text-align: right;
+}
+
+/* palco em SVG dos quadros animados */
+.lblab-palco {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 4px 0 0;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--secondary) 22%, transparent) 1px, transparent 1.4px) 0 0 / 18px 18px,
+    var(--theme);
+  border: 1px solid var(--border);
+  touch-action: manipulation;
+}
+
+.lblab-palco text {
+  fill: var(--primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.lblab-palco .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.lblab-palco .fraco { fill: var(--secondary); }
+.lblab-palco .fio { stroke: var(--border); stroke-width: 2; fill: none; }
+.lblab-palco .fio.ativo { stroke: color-mix(in srgb, var(--lb-tinta) 55%, var(--border)); }
+.lblab-palco .fio.morto { stroke: var(--lb-erro); stroke-dasharray: 5 6; opacity: 0.5; }
+.lblab-palco .cartao { fill: var(--entry); stroke: var(--border); stroke-width: 1.5; }
+.lblab-palco .cartao.lb { stroke: var(--lb-tinta); stroke-width: 2; }
+.lblab-palco .cartao.quente { stroke: var(--lb-aviso); stroke-width: 2; }
+.lblab-palco .cartao.saturado { stroke: var(--lb-erro); stroke-width: 2.5; }
+.lblab-palco .cartao.fora { stroke: var(--lb-erro); stroke-dasharray: 6 5; fill: color-mix(in srgb, var(--lb-erro) 8%, var(--entry)); }
+.lblab-palco .cartao.drenando { stroke: var(--lb-aviso); stroke-dasharray: 3 4; }
+.lblab-palco .slot { fill: var(--code-bg); stroke: var(--border); }
+.lblab-palco .slot.cheio { fill: var(--lb-tinta); stroke: var(--lb-tinta); }
+.lblab-palco .fila { fill: var(--lb-fila); }
+.lblab-palco .req { fill: var(--lb-tinta-2); }
+.lblab-palco .req.volta { fill: var(--lb-ok); }
+.lblab-palco .req.erro { fill: var(--lb-erro); }
+.lblab-palco .cliente { fill: var(--secondary); }
+.lblab-palco .barra-fundo { fill: var(--code-bg); }
+.lblab-palco .barra { fill: var(--lb-tinta); }
+.lblab-palco .barra.b { fill: var(--lb-tinta-2); }
+.lblab-palco .clicavel { cursor: pointer; }
+.lblab-palco .clicavel:hover .cartao { stroke: var(--lb-tinta-2); }
+.lblab-palco .anel { fill: none; stroke: var(--border); stroke-width: 10; }
+.lblab-palco .ok { fill: var(--lb-ok); }
+.lblab-palco .erro { fill: var(--lb-erro); }
+.lblab-palco .tinta { fill: var(--lb-tinta); }
+.lblab-palco .tinta2 { fill: var(--lb-tinta-2); }
+
+.lblab-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+.lblab-legenda span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: -1px;
+  background: var(--cor, var(--secondary));
+}
+
+/* simulador: painel de controles ao lado do palco no desktop */
+.lbsim {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.lbsim-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: flex-end;
+}
+
+.lbsim-controles .lblab-campo { flex: 1 1 170px; }
+
+.lbsim-controles[hidden] { display: none; }
+
+.lbsim-aviso {
+  min-height: 1.5em;
+  font-size: 13.5px;
+  color: var(--secondary);
+}
+
+.lbsim-aviso.ruim { color: var(--lb-erro); }
+.lbsim-aviso.bom { color: var(--lb-ok); }
+
+.lbsim-servidores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.lbsim-servidor {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--theme);
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+.lbsim-servidor strong { color: var(--primary); font-size: 13px; }
+.lbsim-servidor .lblab-botoes button { padding: 3px 8px; font-size: 12px; }
+
+/* linha do tempo */
+.lblab-tempo {
+  position: relative;
+  margin: 6px 0 0;
+  padding: 0 0 0 18px;
+  list-style: none;
+  border-left: 2px solid var(--border);
+}
+
+.post-content .lblab-tempo li {
+  position: relative;
+  margin: 0 0 12px;
+  padding: 0 0 0 6px;
+}
+
+.lblab-tempo li::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cor, var(--lb-tinta));
+  border: 2px solid var(--entry);
+}
+
+.lblab-tempo .ano {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  color: var(--lb-tinta-2);
+  margin-right: 6px;
+}
+
+.lblab-tempo .oque { font-weight: 600; color: var(--primary); }
+
+.post-content .lblab-tempo .detalhe {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+
+.lblab-tempo li[hidden] { display: none; }
+
+/* cabeçalhos de pacote no quadro de L4/L7 */
+.lblab-pacotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.lblab-pacote {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--lb-tinta);
+  border-radius: 6px;
+  background: var(--theme);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--primary);
+}
+
+.lblab-pacote.b { border-left-color: var(--lb-tinta-2); }
+.lblab-pacote .t {
+  display: block;
+  margin-bottom: 2px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.lblab-pacote .mudou {
+  color: var(--lb-tinta-2);
+  font-weight: 700;
+}
+
+/* diagramas em SVG no meio do texto */
+.diagrama {
+  margin: 26px 0;
+  text-align: center;
+}
+
+.diagrama svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.diagrama text {
+  fill: var(--primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.diagrama .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.diagrama .fraco { fill: var(--secondary); }
+.diagrama .caixa { fill: var(--entry); stroke: var(--secondary); stroke-width: 1.5; }
+.diagrama .linha { stroke: var(--secondary); stroke-width: 1.5; fill: none; }
+.diagrama .linha.tracejada { stroke-dasharray: 5 5; }
+.diagrama .seta { fill: var(--secondary); }
+.diagrama .tinta { fill: color-mix(in srgb, var(--lb-tinta) 16%, var(--entry)); stroke: var(--lb-tinta); stroke-width: 1.5; }
+.diagrama .tinta2 { fill: color-mix(in srgb, var(--lb-tinta-2) 16%, var(--entry)); stroke: var(--lb-tinta-2); stroke-width: 1.5; }
+.diagrama .ok { fill: color-mix(in srgb, var(--lb-ok) 16%, var(--entry)); stroke: var(--lb-ok); stroke-width: 1.5; }
+.diagrama .fila { fill: color-mix(in srgb, var(--lb-fila) 16%, var(--entry)); stroke: var(--lb-fila); stroke-width: 1.5; }
+.diagrama .linha.tinta { fill: none; stroke: var(--lb-tinta); stroke-width: 2; }
+.diagrama .linha.tinta2 { fill: none; stroke: var(--lb-tinta-2); stroke-width: 2; }
+.diagrama .halo { paint-order: stroke; stroke: var(--theme); stroke-width: 5px; stroke-linejoin: round; }
+.diagrama .txt-tinta { fill: var(--lb-tinta); }
+.diagrama .txt-tinta2 { fill: var(--lb-tinta-2); }
+
+.post-content figure.diagrama > figcaption {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--secondary);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lblab-barra .trilho i { transition: none; }
+}
+
+@media (max-width: 560px) {
+  .lblab-corpo { padding: 12px; }
+  .lblab-metrica b { font-size: 15px; }
+  .lblab-metricas { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
+}

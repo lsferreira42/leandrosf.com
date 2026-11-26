@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Diferença entre balanceador de camada 4 e de camada 7">
+<defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="seta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<path class="linha tinta" d="M150,77 L650,77" marker-end="url(#sa)"/>
+<text x="20" y="28" font-size="13" font-weight="700" class="txt-tinta">CAMADA 4</text>
+<rect class="caixa" x="20" y="50" width="130" height="54" rx="8"/><text x="85.0" y="73.0" text-anchor="middle" font-size="14" font-weight="600">cliente</text><text class="fraco" x="85.0" y="91.0" text-anchor="middle" font-size="11">198.51.100.23</text>
+<rect class="tinta" x="330" y="50" width="140" height="54" rx="8"/><text x="400.0" y="73.0" text-anchor="middle" font-size="14" font-weight="600">balanceador</text><text class="fraco" x="400.0" y="91.0" text-anchor="middle" font-size="11">olha IP e porta</text>
+<rect class="caixa" x="650" y="50" width="130" height="54" rx="8"/><text x="715.0" y="73.0" text-anchor="middle" font-size="14" font-weight="600">servidor</text><text class="fraco" x="715.0" y="91.0" text-anchor="middle" font-size="11">10.0.1.7</text>
+<text class="fraco" x="400" y="128" text-anchor="middle" font-size="12">uma conexão TCP só, do cliente ao servidor; o balanceador decide no primeiro pacote e depois só encaminha</text>
+<text x="20" y="170" font-size="13" font-weight="700" class="txt-tinta2">CAMADA 7</text>
+<rect class="caixa" x="20" y="192" width="130" height="54" rx="8"/><text x="85.0" y="215.0" text-anchor="middle" font-size="14" font-weight="600">cliente</text><text class="fraco" x="85.0" y="233.0" text-anchor="middle" font-size="11">198.51.100.23</text>
+<rect class="tinta2" x="330" y="184" width="140" height="70" rx="8"/><text x="400.0" y="215.0" text-anchor="middle" font-size="14" font-weight="600">proxy</text><text class="fraco" x="400.0" y="233.0" text-anchor="middle" font-size="11">lê GET /carrinho,</text>
+<text class="fraco" x="400" y="245" text-anchor="middle" font-size="11">Host, cookies</text>
+<rect class="caixa" x="650" y="192" width="130" height="54" rx="8"/><text x="715.0" y="215.0" text-anchor="middle" font-size="14" font-weight="600">servidor</text><text class="fraco" x="715.0" y="233.0" text-anchor="middle" font-size="11">10.0.1.7</text>
+<path class="linha tinta2" d="M150,219 L326,219" marker-end="url(#sa)"/>
+<path class="linha tinta2" d="M470,219 L646,219" marker-end="url(#sa)"/>
+<text class="fraco" x="238" y="208" text-anchor="middle" font-size="11.5">conexão 1 (TLS do cliente)</text>
+<text class="fraco" x="558" y="208" text-anchor="middle" font-size="11.5">conexão 2 (pool, keep-alive)</text>
+<text class="fraco" x="400" y="284" text-anchor="middle" font-size="12">duas conexões; o proxy decide a cada requisição e pode usar qualquer coisa que esteja nela</text>
+</svg>
